@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Mini TRELLO</title>
+</head>
+<body>
+    <h1>Mimi Trello</h1>
+
+    <div class="board">
+        <div class="column" id="col-todo">
+            <h2>TO DO</h2>
+            <div class="card-form">
+                <input type="text" id="todo-title" placeholder="Task Title" required>
+                <textarea placeholder="Description" id="todo-desc" rows="2"></textarea>
+                <input type="datetime-local" id="todo-datetime">
+                <button onclick="handleCreate('todo')">Add Task</button>
+            </div>
+            <div class="cards-container" id="container-todo" ondragover="allowDrop(event)" ondrop="drop(event)" ondragleave="dragLeave(event)"></div>
+        </div>
+
+        <div class="column" id="col-doing">
+            <h2>Doing</h2>
+            <div class="cards-container" id="container-doing" ondragover="allowDrop(event)" ondrop="drop(event)" ondragleave="dragLeave(event)"></div>
+        </div>
+
+        <div class="column" id="col-done">
+            <h2>Done</h2>
+            <div class="cards-container" id="container-done" ondragover="allowDrop(event)" ondrop="drop(event)" ondragleave="dragLeave(event)"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
